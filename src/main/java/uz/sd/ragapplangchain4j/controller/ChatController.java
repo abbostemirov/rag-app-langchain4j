@@ -24,8 +24,7 @@ public class ChatController {
     }
 
     @GetMapping
-    public String chat(@RequestParam String message) {
-//        return chatService.chat(message);
-        return companyAssistant.chat(message);
+    public String chat(@RequestParam String sessionId, @RequestParam String message) {
+        return companyAssistant.chat(sessionId, message);
     }
 }

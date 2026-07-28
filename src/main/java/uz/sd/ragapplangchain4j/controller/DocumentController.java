@@ -56,10 +56,9 @@ public class DocumentController {
 
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(contentType))
-                .header("Content-Disposition", "attachment; filename="+resource.getFilename())
+                .header("Content-Disposition", "attachment; filename=" + resource.getFilename())
                 .body(resource);
     }
-
 
 
     @DeleteMapping("/{id}")

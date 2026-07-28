@@ -15,5 +15,5 @@ public interface CompanyAssistant {
             ber aks holda senga berilgan
             kontekst asosida javob ber.
             """)
-    String chat(@UserMessage String userMessage);
+    String chat(@MemoryId String sessionId,@UserMessage String userMessage);
 }

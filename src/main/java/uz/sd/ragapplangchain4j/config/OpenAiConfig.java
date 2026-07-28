@@ -38,6 +38,7 @@ public class OpenAiConfig {
                 .apiKey(ai.apiKey())
                 .baseUrl(ai.baseUrl())
                 .modelName(ai.embeddingModel())
+                .maxSegmentsPerBatch(10)
                 .build();
     }
 

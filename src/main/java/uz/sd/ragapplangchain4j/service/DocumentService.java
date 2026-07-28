@@ -47,7 +47,7 @@ public class DocumentService {
 
     private final DocumentSplitter splitter = DocumentSplitters.recursive(500, 100);
 
-    private Path destination;
+    private final Path destination;
 
     private static final List<String> ALLOWED_MIME_TYPES = List.of(
             "application/pdf",
@@ -104,13 +104,12 @@ public class DocumentService {
         DocumentEntity savedDocument = documentRepository.save(documentEntity);
 
 
-        Document document = DocumentLoader.load(FileSystemSource.from(file.getResource().getFile()), new ApacheTikaDocumentParser());
+        Document document = DocumentLoader.load(FileSystemSource.from(targetPath), new ApacheTikaDocumentParser());
 
 
-        System.out.println(document);
 
         document.metadata().put("fileName", originalFilename);
-        document.metadata().put("docId", savedDocument.getId());
+        document.metadata().put("docId", savedDocument.getId().toString());
 
 
         EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
@@ -130,6 +129,8 @@ public class DocumentService {
     @SneakyThrows
     public Resource download(String fileUrl) {
 
+
+
         Path targetPath = destination.resolve(fileUrl).normalize();
 
         return new FileSystemResource(targetPath);
@@ -141,7 +142,7 @@ public class DocumentService {
 
         DocumentEntity documentEntity = documentRepository.findById(id).orElseThrow(() -> new RuntimeException("Document not found with id: " + id));
 
-        embeddingStore.removeAll(new IsEqualTo("docId", documentEntity.getId()));
+        embeddingStore.removeAll(new IsEqualTo("docId", documentEntity.getId().toString()));
 
         Files.deleteIfExists(destination.resolve(documentEntity.getFileUrl()).normalize());
 
