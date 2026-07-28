@@ -1,0 +1,29 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: rag-app-langchain4j
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+app:
+  ai:
+    api-key: ${OPENAI_API_KEY}
+    base-url: ${OPENAI_BASE_URL}
+    chat-model: ${OPENAI_CHAT_MODEL}
+    embedding-model: ${OPENAI_EMBEDDING_MODEL}
+    temperature: ${OPENAI_TEMPERATURE}
+  qdrant:
+    host: ${QDRANT_HOST}
+    port: ${QDRANT_PORT}
+    collection-name: ${QDRANT_COLLECTION_NAME}
